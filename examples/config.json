@@ -1,0 +1,15 @@
+{
+  "prices": {
+    "small": {"input": 0.15, "output": 0.60},
+    "large": {"input": 3.00, "output": 15.00}
+  },
+  "baseline": "large",
+  "policies": [
+    {"name": "always small", "type": "always", "model": "small"},
+    {"name": "rules: refunds, legal, long -> large", "type": "rules", "default": "small",
+     "rules": [{"model": "large", "if": {"feature_in": ["refunds", "legal"]}},
+               {"model": "large", "if": {"input_tokens_gt": 3000}}]},
+    {"name": "cascade small->large @0.75", "type": "cascade", "first": "small", "then": "large", "accept_confidence": 0.75},
+    {"name": "cascade small->large @0.90", "type": "cascade", "first": "small", "then": "large", "accept_confidence": 0.90}
+  ]
+}
